@@ -1,0 +1,12 @@
+com\duoc\veterinaria\integration\CitaRestIntegrationTest$1.class
+com\duoc\veterinaria\VeterinariaApplicationTests.class
+com\duoc\veterinaria\integration\PacienteRestIntegrationTest.class
+com\duoc\veterinaria\integration\MascotaRestIntegrationTest$1.class
+com\duoc\veterinaria\support\IntegrationTestSupport.class
+com\duoc\veterinaria\integration\CitaRestIntegrationTest.class
+com\duoc\veterinaria\integration\PacienteRestIntegrationTest$1.class
+com\duoc\veterinaria\unit\MascotaFilterNormalizationUnitTest.class
+com\duoc\veterinaria\integration\MascotaRestIntegrationTest.class
+com\duoc\veterinaria\support\IntegrationTestSupport$1.class
+com\duoc\veterinaria\integration\ApiSecurityIntegrationTest.class
+com\duoc\veterinaria\integration\AuthIntegrationTest.class

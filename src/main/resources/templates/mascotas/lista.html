@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Administracion de Mascotas - Unidos por Los Animales</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Administracion de Mascotas en Adopcion</h1>
+            <a th:href="@{/dashboard}" class="btn-back">Volver al Dashboard</a>
+        </header>
+
+        <main>
+            <div class="actions">
+                <a th:href="@{/catalogo}" class="btn-back">Ver Catalogo Publico</a>
+                <a th:href="@{/mascotas/nueva}" class="btn-primary">Registrar Mascota</a>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Foto</th>
+                        <th>Nombre</th>
+                        <th>Especie</th>
+                        <th>Raza</th>
+                        <th>Edad</th>
+                        <th>Genero</th>
+                        <th>Ubicacion</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="mascota : ${mascotas}">
+                        <td th:text="${mascota.id}">1</td>
+                        <td>
+                            <img class="table-photo"
+                                 th:if="${mascota.fotoUrl != null and !#strings.isEmpty(mascota.fotoUrl)}"
+                                 th:src="${mascota.fotoUrl}"
+                                 th:alt="${'Foto de ' + mascota.nombre}">
+                            <span th:unless="${mascota.fotoUrl != null and !#strings.isEmpty(mascota.fotoUrl)}">Sin foto</span>
+                        </td>
+                        <td th:text="${mascota.nombre}">Luna</td>
+                        <td th:text="${mascota.especie}">Perro</td>
+                        <td th:text="${mascota.raza}">Mestiza</td>
+                        <td th:text="${mascota.edad}">3</td>
+                        <td th:text="${mascota.genero}">Hembra</td>
+                        <td th:text="${mascota.ubicacion}">Santiago Centro</td>
+                        <td>
+                            <span class="status-badge"
+                                  th:classappend="${mascota.estadoAdopcion == 'DISPONIBLE'} ? ' badge-available' : (${mascota.estadoAdopcion == 'ADOPTADA'} ? ' badge-adopted' : ' badge-unavailable')"
+                                  th:text="${mascota.estadoAdopcion}">DISPONIBLE</span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <a th:href="@{/mascotas/editar/{id}(id=${mascota.id})}" class="btn-small">Editar</a>
+                                <form th:action="@{/mascotas/eliminar/{id}(id=${mascota.id})}" method="post" class="inline-form">
+                                    <button type="submit" class="btn-small btn-danger">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+</body>
+
+</html>

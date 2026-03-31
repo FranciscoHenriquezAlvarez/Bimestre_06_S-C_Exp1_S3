@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Formulario Mascota</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1 th:text="${titulo}">Registrar Mascota</h1>
+            <a th:href="@{/mascotas}" class="btn-back">Volver a Mascotas</a>
+        </header>
+
+        <main>
+            <form th:action="@{/mascotas/guardar}" th:object="${mascota}" method="post" class="form">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" th:field="*{nombre}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="especie">Especie</label>
+                    <input type="text" id="especie" th:field="*{especie}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="raza">Raza</label>
+                    <input type="text" id="raza" th:field="*{raza}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edad">Edad</label>
+                    <input type="number" id="edad" min="0" th:field="*{edad}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="genero">Genero</label>
+                    <select id="genero" th:field="*{genero}" required>
+                        <option value="Macho">Macho</option>
+                        <option value="Hembra">Hembra</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ubicacion">Ubicacion</label>
+                    <input type="text" id="ubicacion" th:field="*{ubicacion}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="estadoAdopcion">Estado de adopcion</label>
+                    <select id="estadoAdopcion" th:field="*{estadoAdopcion}" required>
+                        <option value="DISPONIBLE">DISPONIBLE</option>
+                        <option value="ADOPTADA">ADOPTADA</option>
+                        <option value="NO_DISPONIBLE">NO_DISPONIBLE</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fotoUrl">Foto URL</label>
+                    <input type="url" id="fotoUrl" th:field="*{fotoUrl}" placeholder="https://...">
+                </div>
+
+                <button type="submit" class="btn-primary">Guardar Mascota</button>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

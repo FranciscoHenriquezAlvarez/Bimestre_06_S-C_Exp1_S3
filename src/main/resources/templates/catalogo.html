@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogo de Mascotas - Unidos por Los Animales</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Unidos por Los Animales</h1>
+                <p>Catalogo publico de mascotas disponibles para adopcion responsable.</p>
+            </div>
+            <div class="user-info">
+                <a th:href="@{/login}" class="btn-back" sec:authorize="isAnonymous()">Iniciar Sesion</a>
+                <a th:href="@{/dashboard}" class="btn-back" sec:authorize="isAuthenticated()">Ir al Dashboard</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="filter-panel">
+                <h2>Buscar mascotas</h2>
+                <form method="get" th:action="@{/catalogo}">
+                    <div class="filter-grid">
+                        <div class="form-group">
+                            <label for="especie">Especie</label>
+                            <input type="text" id="especie" name="especie" th:value="${especie}" placeholder="Perro, gato...">
+                        </div>
+                        <div class="form-group">
+                            <label for="ubicacion">Ubicacion</label>
+                            <input type="text" id="ubicacion" name="ubicacion" th:value="${ubicacion}" placeholder="Santiago, Maipu...">
+                        </div>
+                        <div class="form-group">
+                            <label for="genero">Genero</label>
+                            <select id="genero" name="genero">
+                                <option value="">Todos</option>
+                                <option value="Macho" th:selected="${genero == 'Macho'}">Macho</option>
+                                <option value="Hembra" th:selected="${genero == 'Hembra'}">Hembra</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edad">Edad</label>
+                            <input type="number" id="edad" name="edad" min="0" th:value="${edad}" placeholder="2">
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-primary">Buscar</button>
+                        <a th:href="@{/catalogo}" class="btn-back">Limpiar filtros</a>
+                    </div>
+                </form>
+            </section>
+
+            <section class="catalog-summary">
+                <h2>Mascotas disponibles</h2>
+                <p th:text="'Resultados encontrados: ' + ${#lists.size(mascotas)}">Resultados encontrados: 0</p>
+            </section>
+
+            <section class="catalog-grid" th:if="${!#lists.isEmpty(mascotas)}">
+                <article class="catalog-card" th:each="mascota : ${mascotas}">
+                    <div class="catalog-image-wrapper">
+                        <img class="catalog-image"
+                             th:if="${mascota.fotoUrl != null and !#strings.isEmpty(mascota.fotoUrl)}"
+                             th:src="${mascota.fotoUrl}"
+                             th:alt="${'Foto de ' + mascota.nombre}">
+                        <div class="catalog-image-placeholder"
+                             th:unless="${mascota.fotoUrl != null and !#strings.isEmpty(mascota.fotoUrl)}">
+                            Sin foto
+                        </div>
+                    </div>
+
+                    <div class="catalog-content">
+                        <div class="catalog-title-row">
+                            <h3 th:text="${mascota.nombre}">Luna</h3>
+                            <span class="status-badge badge-available" th:text="${mascota.estadoAdopcion}">DISPONIBLE</span>
+                        </div>
+
+                        <p th:text="${mascota.especie + ' · ' + mascota.raza}">Perro · Mestiza</p>
+                        <p th:text="${'Edad: ' + mascota.edad + ' años'}">Edad: 3 años</p>
+                        <p th:text="${'Genero: ' + mascota.genero}">Genero: Hembra</p>
+                        <p th:text="${'Ubicacion: ' + mascota.ubicacion}">Ubicacion: Santiago Centro</p>
+                    </div>
+                </article>
+            </section>
+
+            <section class="empty-state" th:if="${#lists.isEmpty(mascotas)}">
+                <h3>No se encontraron mascotas con esos criterios.</h3>
+                <p>Prueba limpiando filtros o ajustando especie, ubicacion, genero o edad.</p>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
